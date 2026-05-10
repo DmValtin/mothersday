@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#75AADB" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="format-detection" content="telephone=no" />
+<title>Happy Mother's Day, Mama 🤍</title>
+<meta property="og:title" content="Happy Mother's Day, Mama 🤍" />
+<meta property="og:description" content="A little something from Luka & Max" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="family.jpg" />
+<style>
+  :root {
+    --argentina: #75AADB;
+    --argentina-deep: #4f8fc7;
+    --gold: #F6B73C;
+    --cream: #FFF8F0;
+    --ink: #1B1B1F;
+    --soft: #F4ECE2;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding:
+      max(24px, env(safe-area-inset-top))
+      max(22px, env(safe-area-inset-right))
+      max(60px, env(safe-area-inset-bottom))
+      max(22px, env(safe-area-inset-left));
+  }
+  /* prevent iOS form-control auto-zoom on tap */
+  button, input, textarea { font-size: 16px; }
+
+  /* ── Top mini-message ───────────────── */
+  .topnote {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--argentina-deep);
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeIn .8s .1s ease-out forwards;
+  }
+  .topnote span { display: inline-block; }
+
+  /* ── Photo card ─────────────────────── */
+  .photo-card {
+    margin: 18px 0 28px;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px -20px rgba(27,27,31,0.35), 0 6px 18px rgba(27,27,31,0.08);
+    aspect-ratio: 1 / 1;
+    background:
+      linear-gradient(135deg, rgba(117,170,219,.4), rgba(246,183,60,.3)),
+      var(--soft);
+    position: relative;
+    transform: translateY(20px) scale(.96);
+    opacity: 0;
+    animation: rise 1s .25s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .photo-card img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .photo-card.no-image::after {
+    content: "drop family.jpg into this folder to make it real";
+    position: absolute; inset: 0;
+    display: grid; place-items: center;
+    color: rgba(27,27,31,0.55);
+    font-size: 13px; font-style: italic; padding: 30px;
+    text-align: center;
+  }
+
+  /* ── Hero text ──────────────────────── */
+  h1 {
+    font-family: "New York", "Times New Roman", "Iowan Old Style", Georgia, serif;
+    font-size: clamp(42px, 11vw, 60px);
+    line-height: 1.02;
+    margin: 0 0 8px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: rise 1s .55s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  h1 .heart { display: inline-block; transform-origin: center; animation: heartbeat 1.4s ease-in-out 2s infinite; }
+  .sub {
+    font-size: 16.5px;
+    color: rgba(27,27,31,0.7);
+    margin: 0 0 30px;
+    opacity: 0;
+    animation: rise 1s .75s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .sub b { color: var(--ink); font-weight: 600; }
+
+  /* ── Surprise reveal ────────────────── */
+  .surprise {
+    margin: 24px 0;
+    background: white;
+    border-radius: 22px;
+    padding: 26px 22px;
+    box-shadow: 0 12px 40px -18px rgba(27,27,31,0.25);
+    opacity: 0;
+    animation: rise 1s .95s cubic-bezier(.2,.8,.2,1) forwards;
+    border: 1.5px solid rgba(117,170,219,0.18);
+  }
+  .surprise .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--argentina-deep);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .surprise h2 {
+    font-family: "New York", "Times New Roman", Georgia, serif;
+    font-size: 28px; margin: 0 0 8px;
+    line-height: 1.15;
+  }
+  .surprise p { margin: 0 0 12px; font-size: 15.5px; color: rgba(27,27,31,0.78); }
+
+  .reveal-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 18px 20px;
+    min-height: 52px;
+    border-radius: 14px;
+    border: none;
+    background: var(--argentina);
+    color: white;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 8px 22px -8px rgba(117,170,219,0.7);
+    transition: transform .15s, box-shadow .15s;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+  .reveal-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px -10px rgba(117,170,219,0.85); }
+  .reveal-btn:active { transform: translateY(0); }
+  .reveal-btn .icon { display: inline-block; margin-right: 8px; transform: translateY(2px); }
+
+  /* ── Jersey art (CSS-only Argentina kit) ── */
+  .jersey-stage {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height .8s cubic-bezier(.2,.8,.2,1);
+  }
+  .jersey-stage.open { max-height: 700px; }
+  .jersey-frame {
+    margin-top: 22px;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(246,183,60,0.18), transparent 60%),
+      var(--soft);
+    border-radius: 18px;
+    padding: 24px 18px 18px;
+    text-align: center;
+  }
+  .jersey {
+    width: 220px; height: 240px;
+    margin: 6px auto 14px;
+    position: relative;
+    transform: scale(.7); opacity: 0;
+    transition: transform .9s .15s cubic-bezier(.2,1.4,.4,1), opacity .6s .15s;
+  }
+  .jersey-stage.open .jersey { transform: scale(1); opacity: 1; }
+  .jersey svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 12px 22px rgba(27,27,31,0.18)); }
+  .jersey-caption {
+    font-family: "New York", "Times New Roman", Georgia, serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 8px 0 4px;
+  }
+  .jersey-eta {
+    font-size: 13px;
+    color: rgba(27,27,31,0.6);
+    margin: 0 0 4px;
+  }
+  .jersey-eta strong { color: var(--argentina-deep); }
+
+  /* ── Note + signature ───────────────── */
+  .note {
+    margin: 28px 0 0;
+    padding: 22px;
+    background: white;
+    border-radius: 22px;
+    border: 1.5px dashed rgba(27,27,31,0.15);
+    text-align: center;
+    font-size: 15.5px;
+    color: rgba(27,27,31,0.78);
+    opacity: 0;
+    animation: rise 1s 1.2s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  .signature {
+    margin-top: 14px;
+    font-family: "Snell Roundhand", "Apple Chancery", "Brush Script MT", cursive;
+    font-size: 32px;
+    color: var(--argentina-deep);
+    line-height: 1;
+  }
+  .signature small { display: block; font-size: 12px; color: rgba(27,27,31,0.5); margin-top: 4px; font-family: -apple-system, system-ui, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; }
+
+  /* ── Floaty hearts ──────────────────── */
+  .floater {
+    position: fixed;
+    pointer-events: none;
+    font-size: 18px;
+    animation: floatUp 5s ease-in forwards;
+    will-change: transform, opacity;
+  }
+
+  /* ── Animations ─────────────────────── */
+  @keyframes fadeIn { to { opacity: 1; } }
+  @keyframes rise {
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.18); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.12); }
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+  }
+
+  @media (min-width: 600px) {
+    .wrap { padding: 40px 28px 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnote">
+    <span>From Luka</span> &nbsp;·&nbsp; <span>and Max</span>
+  </div>
+
+  <!-- Family photo. Drop family.jpg next to this file and the placeholder disappears. -->
+  <div class="photo-card no-image" id="photoCard">
+    <img id="familyImg" src="family.jpg" alt="Tracie, Luka & Max" onload="document.getElementById('photoCard').classList.remove('no-image')" onerror="this.style.display='none'" />
+  </div>
+
+  <h1>Happy Mother's Day, Mama <span class="heart">🤍</span></h1>
+  <p class="sub">We tried to keep a secret. <b>We could not.</b> So here's the next best thing — a little preview while the actual present is still being shipped.</p>
+
+  <div class="surprise">
+    <div class="label">Your surprise</div>
+    <h2>An Argentina jersey 🇦🇷</h2>
+    <p>Sky blue, white stripes, and your name where the player's would be. Because every team needs a captain — ours is you.</p>
+    <button class="reveal-btn" id="revealBtn">
+      <span class="icon">🎁</span> Tap to peek
+    </button>
+    <div class="jersey-stage" id="stage">
+      <div class="jersey-frame">
+        <div class="jersey">
+          <svg viewBox="0 0 220 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f4f6f9" />
+              </linearGradient>
+              <pattern id="stripes" width="22" height="240" patternUnits="userSpaceOnUse">
+                <rect width="11" height="240" fill="#75AADB"/>
+                <rect x="11" width="11" height="240" fill="#ffffff"/>
+              </pattern>
+            </defs>
+            <!-- Jersey body -->
+            <path d="M40 50 L70 28 Q90 22 110 22 Q130 22 150 28 L180 50 L195 90 L172 100 L172 215 Q172 224 163 224 L57 224 Q48 224 48 215 L48 100 L25 90 Z"
+                  fill="url(#stripes)" stroke="#1B1B1F" stroke-width="2"/>
+            <!-- Sleeves outline accent -->
+            <path d="M25 90 L48 100 L48 130 L24 122 Z" fill="rgba(0,0,0,0.06)"/>
+            <path d="M195 90 L172 100 L172 130 L196 122 Z" fill="rgba(0,0,0,0.06)"/>
+            <!-- Collar -->
+            <path d="M88 22 Q110 36 132 22 L132 36 Q110 50 88 36 Z" fill="white" stroke="#1B1B1F" stroke-width="2"/>
+            <!-- AFA-ish crest -->
+            <g transform="translate(74,70)">
+              <rect width="32" height="36" rx="6" fill="#F6B73C" stroke="#1B1B1F" stroke-width="1.5"/>
+              <text x="16" y="23" text-anchor="middle" font-family="-apple-system, system-ui" font-weight="800" font-size="15" fill="#1B1B1F">★</text>
+            </g>
+            <!-- Number -->
+            <text x="110" y="180" text-anchor="middle" font-family="'Helvetica Neue', Arial" font-weight="900" font-size="62" fill="#1B1B1F">1</text>
+            <!-- Name -->
+            <text x="110" y="210" text-anchor="middle" font-family="'Helvetica Neue', Arial" font-weight="700" font-size="14" fill="#1B1B1F" letter-spacing="3">MAMA</text>
+          </svg>
+        </div>
+        <p class="jersey-caption">Captain Mama. Number 1. Always.</p>
+        <p class="jersey-eta">📦 Arrives <strong>Wednesday</strong>. Until then this is your IOU.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    Thank you for being the best mum in the world.<br/>
+    For the laughs, the lego mountains, the bedtime stories,<br/>
+    and for putting up with the three of us.<br/>
+    We love you bigger than the whole stadium.
+    <div class="signature">Luka & Max <small>and Daddy</small></div>
+  </div>
+</div>
+
+<script>
+  // Tap-to-reveal jersey
+  const btn = document.getElementById('revealBtn');
+  const stage = document.getElementById('stage');
+  btn.addEventListener('click', () => {
+    stage.classList.toggle('open');
+    btn.innerHTML = stage.classList.contains('open')
+      ? '<span class="icon">💙</span> Hide it again'
+      : '<span class="icon">🎁</span> Tap to peek';
+    if (stage.classList.contains('open')) burst();
+  });
+
+  // Heart confetti on load + on reveal
+  function burst(count = 14) {
+    const emojis = ['🤍','💙','⚽','🇦🇷','✨','🎉'];
+    for (let i = 0; i < count; i++) {
+      const f = document.createElement('div');
+      f.className = 'floater';
+      f.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      f.style.left = (Math.random()*100) + 'vw';
+      f.style.bottom = '-30px';
+      f.style.fontSize = (16 + Math.random()*18) + 'px';
+      f.style.animationDelay = (Math.random()*0.5) + 's';
+      f.style.animationDuration = (3.5 + Math.random()*2.5) + 's';
+      document.body.appendChild(f);
+      setTimeout(() => f.remove(), 7000);
+    }
+  }
+  setTimeout(() => burst(10), 800);
+</script>
+</body>
+</html>
